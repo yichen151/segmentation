@@ -1,3 +1,14 @@
 /train/
 /.venv/
 /facebook--sam3/
+.png
+.json
+/extracted/
+/new_seg/
+/extracted_v2/
+/output_final2/
+/output_final3/
+/output_final4/
+/output_final5/
+/pitch_test/
+/rotate_seg/

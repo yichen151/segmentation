@@ -6,13 +6,13 @@ from typing import Optional, Tuple
 
 @dataclass
 class CameraParams:
-    """Camera parameters for panorama-perspective conversion."""
-    yaw: float = 0.0        # degrees
-    pitch: float = 0.0      # degrees
-    roll: float = 0.0       # degrees
-    fov: float = 90.0       # degrees
-    width: int = 800        # perspective image width
-    height: int = 600       # perspective image height
+    """全景图-透视图转换的相机参数"""
+    yaw: float = 0.0        # 度
+    pitch: float = 0.0      # 度
+    roll: float = 0.0       # 度
+    fov: float = 90.0       # 度
+    width: int = 800        # 透视图宽度
+    height: int = 600       # 透视图高度
     
     def to_dict(self) -> dict:
         return asdict(self)
@@ -33,6 +33,6 @@ class CameraParams:
         with open(filepath, 'r', encoding='utf-8') as f:
             data = json.load(f)
         params = cls.from_dict(data)
-        # Return extra fields (like paths, rect)
+        # 返回额外字段（如路径、矩形区域）
         extra = {k: v for k, v in data.items() if k not in cls.__dataclass_fields__}
         return params, extra
